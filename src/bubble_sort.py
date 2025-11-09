@@ -1,0 +1,8 @@
+def bubble_sort(array):
+    for i in range(len(array)):
+        for j in range(i, len(array)):
+            if array[i] > array[j]:
+                buff = array[i]
+                array[i] = array[j]
+                array[j] = buff
+    return array
