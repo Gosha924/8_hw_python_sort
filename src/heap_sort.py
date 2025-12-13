@@ -1,5 +1,5 @@
 def heapify(array, n, i):
-    """ФУнкция для создания кучи"""
+    """Функция для создания кучи"""
     largest = i
     left = 2 * i + 1
     right = 2 * i + 2
@@ -13,10 +13,11 @@ def heapify(array, n, i):
 
 
 def heap_sort(array):
-    lenn = len(array)
+    new_array = array[:]
+    lenn = len(new_array)
     for i in range(lenn // 2 - 1, -1, -1):
-        heapify(array, lenn , i)
+        heapify(new_array, lenn, i)
     for i in range(lenn - 1, 0, -1):
-        array[i], array[0] = array[0], array[i]
-        heapify(array, i , 0)
-    return array
+        new_array[i], new_array[0] = new_array[0], new_array[i]
+        heapify(new_array, i , 0)
+    return new_array

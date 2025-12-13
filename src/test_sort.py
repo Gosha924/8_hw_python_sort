@@ -1,109 +1,40 @@
-from  unittest import TestCase, main
-
+import pytest
+import sys
 from bubble_sort import bubble_sort
 from quick_sort import quick_sort
 from merge_sort import merge_sort
 from heap_sort import heap_sort
 
+SORT_FUNCTIONS = [
+    bubble_sort,
+    quick_sort,
+    merge_sort,
+    heap_sort
+]
 
-class testSort(TestCase):
-    def test_empty_array(self):
-        input_arr = []
-        expected = []
+TEST_CASES = [
+    ([], [], 'empty_array'),
+    ([5], [5], 'single_element'),
+    ([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], 'already_sorted'),
+    ([5, 4, 3, 2, 1], [1, 2, 3, 4, 5], 'reverse_sorted'),
+    ([3, 1, 4, 1, 5, 9, 2, 6], [1, 1, 2, 3, 4, 5, 6, 9], 'random_numbers'),
+    ([1, 1, 1, 1], [1, 1, 1, 1], 'all_same_elements'),
+    ([-3, -1, -2, -5], [-5, -3, -2, -1], 'negative_numbers'),
+    ([3, -1, 0, -2, 5], [-2, -1, 0, 3, 5], 'mixed_positive_negative'),
+    ([1000, 100, 10, 1], [1, 10, 100, 1000], 'large_numbers'),
+    ([3, 1, 2], [1, 2, 3], 'three_elements'),
+    ([5, 2, 8, 1, 9, 3], [1, 2, 3, 5, 8, 9], 'more_random'),
+    ([1, 2], [1, 2], 'two_elements_sorted'),
+    ([2, 1], [1, 2], 'two_elements_reverse'),
+]
 
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
+@pytest.mark.parametrize('sort_func', SORT_FUNCTIONS, ids=lambda f: f.__name__)
+@pytest.mark.parametrize('input_arr,expected,test_name', TEST_CASES)
+def test_sort_functions(sort_func, input_arr, expected, test_name):
+    """Тестирует все функции сортировки на всех тестовых случаях."""
+    result = sort_func(input_arr.copy())
+    assert result == expected, f"{sort_func.__name__} failed on {test_name}"
+    
 
-    def test_single_element(self):
-        input_arr = [5]
-        expected = [5]
-
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
-
-    def test_already_sorted(self):
-        input_arr = [1, 2, 3, 4, 5]
-        expected = [1, 2, 3, 4, 5]
-
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
-
-    def test_reverse_sorted(self):
-        input_arr = [5, 4, 3, 2, 1]
-        expected = [1, 2, 3, 4, 5]
-
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
-
-    def test_random_numbers(self):
-        """Тест случайных чисел"""
-        input_arr = [3, 1, 4, 1, 5, 9, 2, 6]
-        expected = [1, 1, 2, 3, 4, 5, 6, 9]
-
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
-
-    def test_all_same_elements(self):
-        input_arr = [1, 1, 1, 1]
-        expected = [1, 1, 1, 1]
-
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
-
-    def test_negative_numbers(self):
-        input_arr = [-3, -1, -2, -5]
-        expected = [-5, -3, -2, -1]
-
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
-
-    def test_mixed_positive_negative(self):
-        input_arr = [3, -1, 0, -2, 5]
-        expected = [-2, -1, 0, 3, 5]
-
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
-
-    def test_large_numbers(self):
-
-        input_arr = [1000, 100, 10, 1]
-        expected = [1, 10, 100, 1000]
-
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
-
-    def test_three_elements(self):
-        input_arr = [3, 1, 2]
-        expected = [1, 2, 3]
-
-        self.assertEqual(bubble_sort(input_arr.copy()), expected)
-        self.assertEqual(quick_sort(input_arr.copy()), expected)
-        self.assertEqual(merge_sort(input_arr.copy()), expected)
-        self.assertEqual(heap_sort(input_arr.copy()), expected)
-
-
-
-def run_tests():
-    """Запуск тестов"""
-    main(verbosity=2)
-
-
-run_tests()
+if __name__ =='__main__':
+    sys.exit(pytest.main([__file__, '-v']))
